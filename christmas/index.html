@@ -84,7 +84,7 @@ h2{font-size:clamp(19px,5.2vw,22px);color:#852222;font-weight:600;line-height:1.
    <svg viewBox="0 0 28 23" aria-hidden="true"><rect x="1.5" y="3" width="25" height="17.5" rx="2.7"/><path d="m2 4 10 8a3.3 3.3 0 0 0 4 0l10-8m-24 15 8-8m16 8-8-8"/><path fill="#ffe9b9" stroke="#513c24" d="M14 9c-3-3-6 1-3 4l3 3 3-3c3-3 0-7-3-4Z"/></svg>
    拆开你的圣诞信
   </button>
-  <p class="hint" id="hint">轻轻拖动旋转 &nbsp; · &nbsp; 快划让星光散开</p>
+  <p class="hint" id="hint">慢慢转动圣诞树 &nbsp; · &nbsp; 轻划散开星光</p>
  </footer>
 </main>
 <dialog id="card" aria-labelledby="greeting">
@@ -639,10 +639,10 @@ function makeSky(){
 }
 function layout(){
  w=box.clientWidth;h=box.clientHeight;res=Math.min(devicePixelRatio||1,w>1100?1.55:2);
- const s=box.style,small=h<546, pad=Math.max(8,h*(small?.028:.041)),title=Math.min(w*.78,h*(small?.47:.448),460),wish=clamp(h*.0225,15,24);
+ const s=box.style,small=h<546, pad=Math.max(8,h*(small?.028:.047)),title=Math.min(w*.78,h*(small?.47:.448),460),wish=clamp(h*.0225,15,24);
  const bh=small?38:clamp(h*.060,43,53), gap=clamp(h*.015,9,15);
  const header=pad+title*.20+(small?0:wish*1.49),footer=h-pad-bh-(small?0:gap+20);
- H=Math.min((footer-header)/1.29,w*1.03);
+ H=Math.min((footer-header)/1.29,w*1.048);
  top=(header+footer)*.5-H*.505;
  Object.assign(S,{w,h,H,top,res});s.setProperty('--treetop',top+'px');s.setProperty('--tree',H+'px');s.setProperty('--title',title+'px');s.setProperty('--wish',wish+'px');s.setProperty('--ht',pad+'px');s.setProperty('--ft',pad+'px');s.setProperty('--bh',bh+'px');s.setProperty('--gap',gap+'px');
  sky.width=Math.round(w*res);sky.height=Math.round(h*res);ctx.setTransform(res,0,0,res,0,0);makeSky();S.resize?.();paint=true;wake();
@@ -657,7 +657,7 @@ function skyFrame(t){
  }
  const foot=top+H*1.016; c.save();c.translate(w*.5,foot);
  for(let i=0;i<ground.length;i++){
-  const e=ground[i],a=e.a+t*.16+S.angle*.32,r=(.455+.062*e.d+.026*Math.cos(e.a*5))*(1+S.burst*.35)*H;
+  const e=ground[i],a=e.a+t*.16+S.angle*.32,r=(.421+.060*e.d+.023*Math.cos(e.a*5))*(1+S.burst*.35)*H;
   let k=.54+.43*Math.sin(e.k+t*2);c.globalAlpha=k*(i%4?.86:.38);c.fillStyle=i%4?'#ffcc6c':'#fff3c7';
   c.fillRect(Math.sin(a)*r,Math.cos(a)*r*.119+Math.sin(e.a*36)*1.6,k*2+.3,.75+k*.65)
  }
@@ -707,12 +707,12 @@ function point(layer,x,y,z,d,col,type,b=1,code=R()){
 }
 function sphere(a,y,r,d,c,k=3){
  let x=sin(a)*r,z=cos(a)*r;
- point(2,x,y,z,d,c,k,1);
+ d*=.82;point(2,x,y,z,d,c,k,1);
  if(d>.021)point(3,x-.19*d,y-.2*d,z+.23*d,d*.75,[1,.89,.68],4,1);
 }
 function light(x,y,z,d,c,power=1,spike=false,layer=1){
  let code=R();point(layer,x,y,z,d,c,1,power,code);
- point(layer,x,y,z,d*(spike?7:5),c,2,power*(spike?.72:.41),code);
+ point(layer,x,y,z,d*(spike?7:5),c,2,power*(spike?.85:.56),code);
  if(spike){point(layer,x,y,z,d*4,[1,.91,.69],4,power,code);point(layer,x,y,z,d*14,c,2,.18,code)}
 }
 // Each bough fans out into sprays and individual, differently lit needles.
@@ -730,8 +730,8 @@ for(let i=0;i<15;i++){
     let py=yy+n()*.019-t*.021-Math.abs(dz)*.26;
     let c=pick(pine), mag=(.28+.68*u)*(.35+R()*.79);
     point(0,x,py,z,.0018+R()**2*.005,c,0,mag);
-    if(R()<.135) point(1,x,py,z,.0016+R()**2*.0049,pick(gilt),1,.24+R()*.74);
-    if(R()<.009) light(x,py,z,.003+R()*.008,pick(gilt),.78+R()*.52,R()<.14);
+    if(R()<.232) point(1,x,py,z,.0019+R()**2*.0056,pick(gilt),1,.29+R()*.77);
+    if(R()<.015) light(x,py,z,.003+R()*.008,pick(gilt),.78+R()*.52,R()<.22);
     ends=[x,py,z]
    }
   }
@@ -739,24 +739,38 @@ for(let i=0;i<15;i++){
   if(R()<.56&&i>0)sphere(a+bend*.44,y-.018+R()*.027,r*.934,.011+R()**1.5*(.018+.022*h),pick(pearl));
  }
 }
-for(let i=0;i<127;i++){
- let h=.08+.89*R();sphere(R()*tau,h,(.029+h*.368)*(.78+R()*.19),(.01+R()**2*.025)*(.6+.4*h),pick(pearl))
+for(let i=0;i<94;i++){
+ let h=.08+.86*R();sphere(R()*tau,h,(.029+h*.368)*(.78+R()*.19),(.01+R()**2*.025)*(.6+.4*h),pick(pearl))
 }
 // A luminous ribbon of loose filaments in a helical orbit, with its own wake of stardust.
-for(let i=0;i<5650;i++){
+for(let i=0;i<6550;i++){
  const q=R(),a=q*19.7+.52,f=.02+q*.968;
- let k=i<2700?0:i<3450?1:2;
- const r=.016+.455*f+(k===1?.016:0)+n()*(k===2?.026:.0025);
- const y=.036+q*.928+.018*sin(q*13+.55)+(k===1?.009:0)+n()*(k===2?.037:.0029);
+ let k=i<2950?0:i<4050?1:2;
+ const r=.016+.455*f+(k===1?.020:0)+n()*(k===2?.026:.0025);
+ const y=.036+q*.928+.018*sin(q*13+.55)+(k===1?.012:0)+n()*(k===2?.037:.0029);
  let x=r*sin(a),z=r*cos(a),c=pick(gilt);
  point(1,x,y,z,(k===0?.0026:k===1?.0017:.0015)+R()**2*.0033,c,1,k===0?.93:k===1?.68:.77);
- if(i%15===0)point(1,x,y,z,.023+R()*.018,c,2,.27);
- if(i%77===0)light(x,y,z,.006+R()*.007,[1,.84,.48],1.25,R()>.5);
+ if(i%8===0)point(1,x,y,z,.031+R()*.025,c,2,.38);
+ if(i%58===0)light(x,y,z,.006+R()*.007,[1,.84,.48],1.25,R()>.5);
 }
 for(let i=0;i<1220;i++){
  let h=R(),a=R()*tau,r=.017+.38*h+R()**2*(.2+.09*h),x=r*sin(a),z=r*cos(a);
  point(3,x,h,z,.0017+R()**5*.0057,pick(gilt),1,.26+.75*R());
  if(i%41===0)light(x,h,z,.007,pick(gilt),.9,true,3)
+}
+// Curved golden sprays trace the outer edge of each branch.
+for(let i=0;i<12;i++){
+ const q=(i+1)/12, count=6+Math.floor(q*17);
+ for(let j=0;j<count;j++){
+  const a=tau*(j+.4*R())/count+i*1.53, edge=(.001+q*.37)*(.95+R()*.086),hang=.035+.055*q,level=.02+q*.949+n()*.019, dir=n()*.39;
+  for(let k=0;k<28;k++){
+   const u=R(),ang=a+dir*u,r=edge*(.35+.65*u)+n()*.013;
+   const x=r*sin(ang),z=r*cos(ang),y=level-hang*(1.-u*u)-.026*u**6+n()*.013;
+   point(1,x,y,z,.0017+R()**3*.0059,pick(gilt),1,.41+u*.56);
+   if(k===1||k===6){point(1,x,y,z,.036+R()*.04,[1,.51,.068],2,.21)}
+   if(k===0&&R()<.57)light(x,y,z,.005+R()*.005,[1,.78,.26],.94,true);
+  }
+ }
 }
 const verts=`
 precision highp float;
@@ -773,8 +787,8 @@ varying mediump float phase;
 void main(){
  float t=motion.x,rot=motion.y;
  float spread=motion.z*(.6+rnd.y*.6);
- float b=(1.-effects.y)*.38;
- float ang=rot+spread*(rnd.x-.45)*3.5+b*3.;
+ float b=(1.-effects.y)*.46;
+ float ang=rot+spread*(rnd.x-.45)*3.5+b*6.1;
  float s=sin(ang),c=cos(ang);
  vec3 pt=pos.xyz;
  float x=pt.x*c+pt.z*s,z=pt.z*c-pt.x*s;
@@ -789,11 +803,11 @@ void main(){
  float glint=pow(pulse,10.);
  float size=pos.w*dims.z*(.92+z*.25);
  float op=(.12+.88*depth);op=mix(op,.92,motion.z);
- if(k<.5){op*=.72;size*=1.+.5*motion.z;}else if(k<2.5){
+ if(k<.5){op*=.74;size*=1.15+.5*motion.z;}else if(k<2.5){
   op*=.41+.62*pulse+.23*glint;size*=.84+.27*pulse;
-  if(k>1.5){op*=.72;}
+  if(k>1.5){op*=.85;}
  }else if(k<3.5){op=smoothstep(-.01,.04,z);size*=f*(1.-.6*motion.z);}
- else{op*=.2+glint;size*=.6+.69*glint;}
+ else{op*=.3+glint;size*=.75+.8*glint;}
  float fade=clamp(1.+effects.z*.55,0.,1.4);
  col=mix(hue.rgb,vec3(1.,.69+.27*rnd.y,.24+.48*rnd.y),motion.z*.93)*fade;a=op*min(1.,size*.93)*(.76+.24*effects.y);kind=k;phase=rnd.x;
  gl_PointSize=clamp(size,1.,178.);
@@ -808,7 +822,7 @@ void main(){
  float b=a;vec3 rgb=col;
  if(kind<.5){b*=1.-smoothstep(.18,1.,r);}
  else if(kind<1.5){b*=1.-smoothstep(.27,1.,r);rgb+=vec3(.25,.17,.11)*max(0.,1.-3.*r);}
- else if(kind<2.5){b*=exp(-r*5.4)*(1.-r);}
+ else if(kind<2.5){b*=exp(-r*4.25)*(1.-r);}
  else if(kind<3.5){
   float z=sqrt(max(0.,1.-r*r));vec3 N=vec3(p,z);
   float lam=max(0.,dot(N,normalize(vec3(-.55,-.76,.66))));
