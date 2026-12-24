@@ -119,6 +119,8 @@ h2{font-size:6.1cqw;font-weight:600;line-height:1.4;color:#9d301e;margin:-1.25cq
 .fly{position:fixed;z-index:12;pointer-events:none;top:0;left:0;font-size:24px;color:#fff2b2;line-height:1;text-shadow:0 0 3px #fff4b7,0 0 12px #ffca40,0 0 35px #fd860b}
 @media(max-height:545px){.hint{display:none}.letterBtn{padding:0 18px;letter-spacing:.035em;font-size:14px;height:38px}.wish{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#blessing.active{opacity:1}.fly,.beam,.doorleaf{display:none}#snowfall{display:none}}
+
+#options .atWindow{width:50%;height:100%}#options .atDoor{left:50%;top:0;width:50%;height:100%}.atWindow .pulse{left:59%;top:60.5%}.atDoor .pulse{left:23.3%;top:50.3%}.sheet{line-height:1.68}.sheet p{font-size:4.05cqw;margin-top:2.28cqw}.sheet .last{font-size:4.35cqw}.sheet .ps{font-size:3.62cqw;margin-top:3.1cqw}.postmark{padding:0 1.8cqw}.sheet{max-height:96%;overflow:auto;scrollbar-width:none}.sheet::-webkit-scrollbar{display:none}#theatre[data-scene=letter] .back{display:none}#theatre[data-scene=letter] .close{right:1.5cqw;top:1.5cqw;width:8cqw;height:8cqw}
 </style>
 </head>
 <body>
@@ -174,8 +176,8 @@ h2{font-size:6.1cqw;font-weight:600;line-height:1.4;color:#9d301e;margin:-1.25cq
      <div class="postmark"><span>12 月 25 日</span><svg viewBox="0 0 96 40" aria-hidden="true" fill="none" stroke="currentColor"><path d="M2 14Q12 9 24 14T47 14T69 14M2 20Q12 15 24 20T47 20T69 20M2 26Q12 21 24 26T47 26T69 26"/><circle cx="74" cy="20" r="18"/><circle cx="74" cy="20" r="15" stroke-dasharray="1 2"/><path d="m74 8 2.5 8.5h9L78 22l3 9-7-5-7 5 3-9-7.5-5.5h9Z"/></svg></div>
      <h2>圣诞快乐呀！</h2>
      <p>不知道你那边下雪了没有。怕等不到，我就自己动手，给你做了一场。</p>
-     <p>挑的是我最喜欢的那种。落得很慢，经过路灯时，还要在光里打个转，才肯落到你肩上。</p>
-     <p>其实，做这棵树的时候，我就想跟你说一句平时不太好意思说的话。</p>
+     <p>我挑了慢悠悠的那种雪，经过路灯时，还要在光里打个转，才肯落到你肩上。</p>
+     <p>有句话，平时说起来好像有点郑重。今天，刚好可以借这场雪告诉你。</p>
      <p class="last">很高兴，我的这一年里有你。</p>
      <p class="ps">对了，信封上那两个小牙印，<br>就当是小猫也签了名。<svg viewBox="0 0 40 36" aria-hidden="true"><g fill="currentColor" transform="rotate(19 20 18)"><ellipse cx="7" cy="14" rx="3.6" ry="5.1" transform="rotate(-20 7 14)"/><ellipse cx="15" cy="8" rx="3.7" ry="5.4"/><ellipse cx="25" cy="8" rx="3.7" ry="5.4"/><ellipse cx="33" cy="14" rx="3.6" ry="5.1" transform="rotate(20 33 14)"/><path d="M20 15C14 15 5 25 9 30Q12 34 20 31Q28 34 31 30C35 25 26 15 20 15Z"/></g></svg></p>
      <button class="makewish" id="wish" type="button">许个愿，挂上圣诞树</button>
@@ -265,9 +267,9 @@ touch.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){S.angle+=e.key
 const theatre=$('theatre'),options=$('options'),wipe=$('wipe'),knock=$('knock'),receive=$('receive'),letter=$('letter'),wish=$('wish'),blessing=$('blessing'),back=$('back');
 let clock=0,doorTimer=0,ready=0,down=null,distWiped=0,peeled=false,scene='night';
 const words={
- night:['窗边好像有只小猫。','点亮窗户，或摇响门铃'],
- fog:['玻璃上，起了一层薄雾。','用手指擦一擦'],
- paw:['它把爪子贴在了你手心。','轻点一下，去敲敲门'],
+ night:['窗边好像有只小猫。','轻点窗户，或摇响门铃'],
+ fog:['窗上蒙着一层薄雾。','用手指擦一擦'],
+ paw:['隔着玻璃，和你击个掌。','轻点一下，去敲敲门'],
  door:['',''],
  mail:['原来，它一直在等你。','轻点火漆，拆开来信'],
  letter:['','']
